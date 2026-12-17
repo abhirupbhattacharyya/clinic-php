@@ -1,6 +1,8 @@
 <?php
-session_start();
+require_once 'auth.php';
 require_once 'db.php';
+
+redirect_if_logged_in();
 
 $error = '';
 
@@ -26,14 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['name']    = $user['name'];
         $_SESSION['role']    = $user['role'];
 
-        // Send each role to its own dashboard
-        if ($user['role'] === 'ADMIN') {
-            header('Location: admin/dashboard.php');
-        } elseif ($user['role'] === 'DOCTOR') {
-            header('Location: doctor/dashboard.php');
-        } else {
-            header('Location: patient/dashboard.php');
-        }
+        header('Location: ' . dashboard_url($user['role']));
         exit;
     }
 }

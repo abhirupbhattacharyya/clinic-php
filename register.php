@@ -1,5 +1,8 @@
 <?php
+require_once 'auth.php';
 require_once 'db.php';
+
+redirect_if_logged_in();
 
 $error = '';
 $success = '';
@@ -44,6 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mysqli_stmt_execute($stmt);
 
             $success = 'Account created! You can now log in.';
+            $name = $email = '';
         }
     }
 }
@@ -68,11 +72,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <form method="POST" action="register.php">
 
         <label for="name">Full name</label><br>
-        <input type="text" id="name" name="name" required><br><br>
+        <input type="text" id="name" name="name" value="<?php echo htmlspecialchars($name ?? ''); ?>" required><br><br>
 
         <label for="email">Email</label><br>
-        <input type="email" id="email" name="email" required><br><br>
-
+        <input type="email" id="email" name="email" value="<?php echo htmlspecialchars($email ?? ''); ?>" required><br><br>
+        
         <label for="password">Password</label><br>
         <input type="password" id="password" name="password" minlength="6" required><br><br>
 
