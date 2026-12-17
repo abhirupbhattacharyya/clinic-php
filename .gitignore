@@ -1,0 +1,5 @@
+# Holds the database password, never upload
+config.php
+
+# Files uploaded by users (doctor photos, patient reports)
+uploads/
